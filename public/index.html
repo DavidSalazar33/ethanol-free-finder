@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ethanol-Free Gas Finder</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0f1419" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>⛽ Ethanol-Free Gas Finder</h1>
+      <p class="tagline">Find the nearest stations selling ethanol-free gasoline.</p>
+    </header>
+
+    <main>
+      <div class="controls">
+        <button id="locateBtn">📍 Use my location</button>
+        <form id="placeForm" class="place-form">
+          <input
+            id="place"
+            type="text"
+            placeholder="…or enter a city or ZIP"
+            autocomplete="off"
+          />
+          <button type="submit">Go</button>
+        </form>
+      </div>
+
+      <input
+        id="filter"
+        type="search"
+        placeholder="Filter results by name or city…"
+        autocomplete="off"
+      />
+
+      <p id="status" class="status">Click "Use my location" to begin.</p>
+
+      <ul id="results" class="results"></ul>
+    </main>
+
+    <footer>
+      <p>
+        Data from
+        <a href="https://www.pure-gas.org" target="_blank" rel="noopener"
+          >pure-gas.org</a
+        >
+        (CC). This app is not affiliated with pure-gas.org.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("sw.js").catch((err) =>
+            console.warn("SW registration failed:", err)
+          );
+        });
+      }
+    </script>
+  </body>
+</html>
